@@ -65,6 +65,11 @@ const updateDeviceActivity = async (deviceId, timestamp = new Date(), sensorData
     ...sensorStatusUpdates,
   };
 
+  const mongoose = require('mongoose');
+  if (mongoose.connection.readyState !== 1) {
+    return null;
+  }
+
   const device = await Device.findOneAndUpdate(
     { deviceId: normalizedDeviceId },
     {

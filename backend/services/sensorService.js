@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const SensorReading = require('../models/SensorReading');
 const { emitSensorData, emitFallAlert, emitAlert } = require('../socket/socketEmitter');
 
@@ -45,8 +46,9 @@ const ingestSensorData = async (data) => {
 
   // 2. Persist to MongoDB & Update Device status (with graceful catch if offline/unavailable)
   let savedReading = null;
+  const isDbReady = mongoose.connection.readyState === 1;
   try {
-    if (SensorReading && typeof SensorReading.create === 'function') {
+    if (isDbReady && SensorReading && typeof SensorReading.create === 'function') {
       savedReading = await SensorReading.create(formattedPayload);
     }
   } catch (dbError) {
@@ -55,8 +57,10 @@ const ingestSensorData = async (data) => {
 
   // Update Device Online Activity & Sensor Status in MongoDB
   try {
-    const deviceService = require('./deviceService');
-    await deviceService.updateDeviceActivity(normalizedDeviceId, timestamp, formattedPayload);
+    if (isDbReady) {
+      const deviceService = require('./deviceService');
+      await deviceService.updateDeviceActivity(normalizedDeviceId, timestamp, formattedPayload);
+    }
   } catch (devErr) {
     console.warn('[SensorService] Device activity update warning:', devErr.message);
   }
@@ -92,7 +96,7 @@ const ingestSensorData = async (data) => {
 
       let savedFallEvent = null;
       try {
-        if (FallEvent && typeof FallEvent.create === 'function') {
+        if (isDbReady && FallEvent && typeof FallEvent.create === 'function') {
           savedFallEvent = await FallEvent.create({
             deviceId: normalizedDeviceId,
             timestamp: activeData.timestamp || new Date(),
@@ -127,7 +131,7 @@ const ingestSensorData = async (data) => {
 
       let savedAlert = null;
       try {
-        if (Alert && typeof Alert.create === 'function') {
+        if (isDbReady && Alert && typeof Alert.create === 'function') {
           savedAlert = await Alert.create({
             deviceId: normalizedDeviceId,
             type: 'FALL',
@@ -178,7 +182,7 @@ const ingestSensorData = async (data) => {
 
       let savedAlert = null;
       try {
-        if (Alert && typeof Alert.create === 'function') {
+        if (isDbReady && Alert && typeof Alert.create === 'function') {
           savedAlert = await Alert.create({
             deviceId: normalizedDeviceId,
             type: 'LOW_HEART_RATE',
@@ -225,7 +229,7 @@ const ingestSensorData = async (data) => {
 
       let savedAlert = null;
       try {
-        if (Alert && typeof Alert.create === 'function') {
+        if (isDbReady && Alert && typeof Alert.create === 'function') {
           savedAlert = await Alert.create({
             deviceId: normalizedDeviceId,
             type: 'HIGH_HEART_RATE',

@@ -115,10 +115,26 @@ app.use(errorHandler);
 let server = null;
 if (require.main === module) {
   const PORT = process.env.PORT || 5000;
-  server = httpServer.listen(PORT, () => {
+  server = httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`[SmartCare Server] Running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
     console.log(`[SmartCare Server] WebSockets enabled on port ${PORT}`);
     console.log(`[SmartCare Server] Health check available at: http://localhost:${PORT}/api/health`);
+
+    try {
+      const os = require('os');
+      const nets = os.networkInterfaces();
+      console.log(`[SmartCare Server] 📡 Ingestion Endpoints for IoT Hardware:`);
+      for (const name of Object.keys(nets)) {
+        for (const net of nets[name]) {
+          if (net.family === 'IPv4' && !net.internal) {
+            console.log(`   ➜ http://${net.address}:${PORT}/api/telemetry (${name})`);
+          }
+        }
+      }
+      console.log(`   ➜ http://192.168.137.1:${PORT}/api/telemetry (Windows Mobile Hotspot default)`);
+    } catch (netErr) {
+      // Ignore network interface enumeration errors
+    }
   });
 }
 
