@@ -123,10 +123,5 @@ npm run dev
 
 ---
 
-## ☁️ Deployment Guide
-Full production deployment instructions (MongoDB Atlas + Render Backend + Vercel Frontend) are documented in [`SMARTCARE_GITHUB_DEPLOYMENT_GUIDE.md`](./SMARTCARE_GITHUB_DEPLOYMENT_GUIDE.md).
-
----
-
 ## 📄 License
 This project is licensed under the MIT License.
