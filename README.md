@@ -6,7 +6,6 @@
 [![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind%20CSS-38bdf8.svg)](https://tailwindcss.com/)
 [![WebSockets](https://img.shields.io/badge/Real--time-Socket.io-black.svg)](https://socket.io/)
 [![Hardware](https://img.shields.io/badge/Hardware-ESP32%20%7C%20MPU6050%20%7C%20MAX30102%20%7C%20NEO--6M-red.svg)](./hardware/docs/PINOUT_MAPPING.md)
-[![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
 > **SmartCare** is an end-to-end cyber-physical IoT healthcare platform designed to safeguard elderly and high-risk patients. It pairs an ESP32 wearable device with a cloud-connected Node.js/Socket.io backend and an interactive React web dashboard to deliver real-time vital tracking, instant fall detection, live GPS location mapping, and automated emergency alert dispatch.
 
@@ -122,6 +121,3 @@ npm run dev
 4. Flash `smartcare_esp32.ino` via Arduino IDE or PlatformIO.
 
 ---
-
-## 📄 License
-This project is licensed under the MIT License.
