@@ -7,9 +7,9 @@
 #include <TinyGPS++.h>
 #include <ArduinoJson.h>
 
-// ==========================================
+// =========================================
 // 1. HARDWARE & NETWORK CONFIGURATION
-// ==========================================
+// =========================================
 const char* WIFI_SSID     = "Lenovo";        
 const char* WIFI_PASSWORD = "lenovo12";    
 
