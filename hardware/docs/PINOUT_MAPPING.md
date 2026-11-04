@@ -12,8 +12,8 @@ This document outlines the pin-by-pin connections between the **ESP32 DevKit** m
 | **MPU6050** | GND | GND | Power | Ground |
 | **MPU6050** | SDA | GPIO 21 | I2C (Data) | Tri-axial acceleration & gyroscope data |
 | **MPU6050** | SCL | GPIO 22 | I2C (Clock) | I2C synchronization clock |
-| **MAX30102** | VCC | 3.3V | Power | Optical vitals sensor power |
-| **MAX30102** | GND | GND | Power | Ground |
+| **MAX30100** | VCC | 3.3V | Power | Optical vitals sensor power |
+| **MAX30100** | GND | GND | Power | Ground |
 | **MAX30100** | SDA | GPIO 21 | Shared I2C (Data) | Heart rate & SpO2 optical readings |
 | **MAX30100** | SCL | GPIO 22 | Shared I2C (Clock) | I2C synchronization clock |
 | **NEO-6M GPS**| VCC | 3.3V / 5V | Power | GPS module power |
